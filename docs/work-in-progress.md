@@ -24,7 +24,6 @@ on `dev`, `wip-valheim-schema` on it, `wip-nms-search` on that.
 | `no-mans-sky-site` | `wip-nms-search` | `no-mans-sky-site-nms-search` | No Man's Sky | the `nms` schema, the same template, and the search module `public/wasm/search.js` + `search_bg.wasm` (128 KB gzipped); the item decoder is a private build, never in a site |
 | `valheim-site` | `wip-distributed-search` | `valheim-site` | Valheim | the search module `public/wasm/search.js` + `search_bg.wasm` (168 KB) and its digest test |
 | `packages` | `wip-compute` | `packages-compute` | UI | `@seed-archive/compute` 0.1.0 (pool, downloads, runner, protocol, panel) and `@seed-archive/compute-valheim` 0.1.0 |
-| `packages` | `wip-ui-auth-wait` | `packages-ui` | UI | `@seed-archive/ui` 1.7.1: the sign-in button waits for Google's script |
 
 ### What works (checked locally, 2026-11-27)
 
@@ -42,8 +41,8 @@ on `dev`, `wip-valheim-schema` on it, `wip-nms-search` on that.
   from a private repository).
 - Shop and monolith tools of No Man's Sky stay out of the browser for now (way (c) in the design).
 - The packages are installed in the portal from local tarballs; before a merge they are published and the portal
-  takes their versions, and its sign-in workaround (`components/AccountBar.tsx`) goes once `@seed-archive/ui` 1.7.1 is
-  out.
+  takes their versions, and its sign-in workaround (`components/AccountBar.tsx`) goes, since `@seed-archive/ui` 1.7.1
+  (released 2026-11-29) makes the sign-in button wait for Google's script.
 - The account link in each game's own header menu; the panel in each game's header.
 - Translations of the portal's new messages (`lib/i18n/en.json` only).
 - The production database: `valheim` and `nms` added to the exposed schemas (the owner, in the dashboard).
