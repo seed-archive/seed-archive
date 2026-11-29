@@ -1,4 +1,8 @@
 
+## 29 November 2026: version 1.7.2
+
+- The [planet globe](/no-mans-sky/en/tools/planets/planet-globe) now shows a planet as the game draws it: the rim of its air, its clouds, a night side, and the colour filter its ground is seen through. The buttons on the globe turn each one off, and a bar counts the planet in as it loads.
+
 ## 24 November 2026: version 1.7
 
 - No Man's Sky now reads in Russian, Spanish and German: pick the language at the top of a page. The menus and the galaxy and system guides are translated first; the other guides follow.
