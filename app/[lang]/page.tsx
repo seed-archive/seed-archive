@@ -18,8 +18,8 @@ export default async function Home(props: LangProps) {
       <header className="masthead">
         <h1>Seed Archive</h1>
         <p className="lead">
-          Some game worlds grow from a seed. We take the generator apart, so you
-          know where the best finds are before you fly there.
+          What the game never tells you: your odds. How likely each find is,
+          where to farm it, and how the mechanics no wiki describes really work.
         </p>
       </header>
 
