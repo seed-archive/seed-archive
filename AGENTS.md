@@ -11,7 +11,8 @@ is `.claude/rules/`, written by the archive's shared kit. Base branch: `dev` (`d
 |---|---|
 | `app/[lang]` | the portal's own pages, each address naming its language (D20): the home page, `release-notes`, `credits`, `privacy`, `terms`, `support`; published languages in `lib/languages.ts` |
 | `app/robots.ts`, `app/sitemap.ts` | `robots.txt` of the whole domain (every section's sitemap) and the portal's own sitemap |
-| `components` | the footer, the legal pages' layout, the release notes list, the support page's wallets |
+| `components` | the footer, the home page's Telegram banner, the legal pages' layout, the release notes list, the support page's wallets |
+| `lib/telegram.ts` | the address of the author's Telegram channel, which the banner and the footer link to |
 | `lib/games.ts` | the games: each released game's slug, name, zone (the deployment its section is forwarded to) and cover; games still to come |
 | `lib/languages.ts`, `lib/locales.ts` | the archive's languages, the portal's published ones, its page list, and the helpers that put a language into a link |
 | `lib/releaseNotes.ts` | reads `content/release-notes/<slug>.md`, one file a section, into one list, newest first |

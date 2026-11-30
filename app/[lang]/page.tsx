@@ -1,4 +1,5 @@
 import { Footer } from "@/components/Footer";
+import { TelegramBanner } from "@/components/TelegramBanner";
 import { COMING, GAMES } from "@/lib/games";
 import { type LangProps, localize, pageLang } from "@/lib/locales";
 import { readReleases, releaseTitle } from "@/lib/releaseNotes";
@@ -52,6 +53,8 @@ export default async function Home(props: LangProps) {
           </li>
         ))}
       </ul>
+
+      <TelegramBanner />
 
       <section className="latest">
         <h2>Latest releases</h2>
