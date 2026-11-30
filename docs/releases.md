@@ -52,6 +52,12 @@ The owner, 2026-11-17: a player does not care how the site is built; he cares ab
   (name that version).
 - **No line** for how the site works inside: headings, anchors, menus, layout, packages, frameworks, builds, hosting,
   ports, monitoring, redirects. Such a release still happens; it just adds nothing to the notes.
+- **Only what a visitor sees as new** (the owner, 2026-12-01). The test for every line: could a visitor tell from the
+  page itself that this is new or answers differently? No line for finishing work already announced (a translation
+  completed after "now reads in Russian…"), for shared components, cards or pages rebuilt inside, or for anything
+  else a visitor cannot see on the page.
+- **The coordinator writes the lines.** A game's session may propose them; the coordinator keeps only those that pass
+  the test above.
 - A line says what the player gets, in his words, and links the page it is about (`seo.md`, Links).
 - A release whose every change is of the second kind gets no lines and no number of its own; the next release with
   lines takes the next number.
