@@ -1,3 +1,9 @@
+## 1 December 2026: version 1.7.3
+
+- [Nidavellir](/valheim/tools/nidavellir) works again after Valheim 1.0.30: pick an item and see how many spare copies and idols take it to level 10. With your character's creation time from the console command stats, it also shows which tries break.
+- [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide updated for 1.0.30: your character's creation time decides its tries, spare copies cover the breaks, and a break now returns 65% of every level.
+- The [map](/valheim/tools/map) places Peaceful and Dark Meadows as game version 1.0.32 does.
+
 ## 28 November 2026: version 1.7.1
 
 - [How good is my seed?](/valheim/tools/how-good-is-my-seed): how many Infested Mines you must clear for the nine Sealbreaker fragments and for the five black cores of the Black Forge, and whether a Fuling village stands within 100 m of Yagluth's altar.
