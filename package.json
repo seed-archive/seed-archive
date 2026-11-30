@@ -8,7 +8,7 @@
     "url": "https://github.com/seed-archive/seed-archive"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "next dev -p 5001",
