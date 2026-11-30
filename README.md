@@ -21,3 +21,16 @@ terms), and the routing to each game's section.
 - [docs/work-in-progress.md](docs/work-in-progress.md) — what is built but not released: branches, state, what is left.
 - [docs/distributed-search.md](docs/distributed-search.md) — visitors' browsers computing seeds for the archive (in
   development).
+
+## Checks
+
+Under the Node of `.nvmrc`: `npm ci`, then `npm run typecheck`, `npm test` and `npm run build`.
+
+The tests (Vitest, `test/`) check what the portal decides itself, not how a page looks:
+
+- `release-notes`: every file in `content/release-notes` reads, newest release first, titled by the archive's version;
+- `addresses`: a link takes the page's language, a game's page after its slug;
+- `routing`: a page without a language goes to English for good, an unpublished language for now, and each game's
+  section is handed to its own deployment;
+- `crawling`: `robots.txt` names every section's sitemap and keeps likes out; the sitemap lists every page of the
+  portal in each published language.
