@@ -8,13 +8,14 @@
     "url": "https://github.com/seed-archive/seed-archive"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "next dev -p 5001",
     "build": "next build",
     "start": "next start -p 5002",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@sentry/nextjs": "11.9.0",
@@ -27,6 +28,8 @@
   "devDependencies": {
     "@types/node": "22.20.5",
     "@types/react": "19.3.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
   }
 }
