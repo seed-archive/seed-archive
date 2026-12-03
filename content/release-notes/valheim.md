@@ -1,12 +1,12 @@
 ## 4 December 2026
 
 - The [map](/valheim/tools/map) has a checkbox each for the Charred Fortresses and the Deep North villages, drawn from above as the game builds them.
-- [Recipes](/valheim/tools/recipes): pick a workbench, forge, cauldron or any other station and see everything it makes, with every ingredient, the station level and each upgrade's cost; each item in the Database links to its recipe.
+- [Recipes](/valheim/tools/recipes): pick a workbench, forge, cauldron or any other station and see everything it makes, with every ingredient, the station level and each upgrade's cost; click an item for its whole recipe tree, down to what you gather. Each item in the Database links to its recipe.
+- The biome guides, from the [Meadows](/valheim/guides/biomes/meadows) to the [Mistlands](/valheim/guides/biomes/mistlands), name the patches the game turns each biome into, what each brings, and how often the boss's altar stands in one.
 
 ## 3 December 2026
 
 - The [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide says how many idols one item takes to level 10: 38 on average, at least 6 and at most 1013, depending on the character.
-- The [database](/valheim/database) tables show each recipe's station and materials in their own columns again, every material with its icon and a link to its row.
 - Crafting trees in the guides, as on [How much metal a run takes](/valheim/guides/basics/how-much-metal), have their Short / Full switch again: the last step alone, or everything down to what you gather.
 - [Ships and carts](/valheim/database/base/ships): how fast each ship sails with the wind astern and rows, how much its hold carries, and how much damage it takes before it breaks.
 
