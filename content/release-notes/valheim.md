@@ -1,3 +1,8 @@
+## 3 December 2026
+
+- The [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide says how many idols one item takes to level 10: 38 on average, at least 6 and at most 1013, depending on the character.
+- Recipe lists in the [database](/valheim/database) show the result and its ingredients in two columns again.
+
 ## 1 December 2026: version 1.7.3
 
 - [Nidavellir](/valheim/tools/nidavellir) works again after Valheim 1.0.30: pick an item and see how many spare copies and idols take it to level 10. With your character's creation time from the console command stats, it also shows which tries break.
