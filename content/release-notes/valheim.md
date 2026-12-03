@@ -1,7 +1,8 @@
 ## 3 December 2026
 
 - The [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide says how many idols one item takes to level 10: 38 on average, at least 6 and at most 1013, depending on the character.
-- Recipe lists in the [database](/valheim/database) show the result and its ingredients in two columns again.
+- Recipe lists in the [database](/valheim/database) show the result and its ingredients in two columns again, and a recipe no longer repeats the item its row already names.
+- [Ships and carts](/valheim/database/base/ships): how fast each ship sails with the wind astern and rows, how much its hold carries, and how much damage it takes before it breaks.
 
 ## 1 December 2026: version 1.7.3
 
