@@ -5,6 +5,7 @@
 - In Russian, Spanish and German guides, the word beside a number now agrees with it: «21 планета», «600 раз».
 - [Recipe lists](/no-mans-sky/en/tools/recipes/refiner-recipes) are one table again, the item beside its ingredients, filtered by what you hold and what you want; an item's card shows its assembly steps short or in full, and the dish trees of the guides have that switch back too.
 - A multitool or ship in the [Database](/no-mans-sky/en/database) now opens [How lucky am I](/no-mans-sky/en/tools/finds/how-lucky-am-i) with itself filled in.
+- [Expeditions](/no-mans-sky/en/quests/expeditions) shows the picture of every starship and multitool the Twitch drops gave.
 
 ## 29 November 2026: version 1.7.2
 
