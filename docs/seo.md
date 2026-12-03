@@ -36,6 +36,17 @@ with a link to this one. The No Man's Sky section's is `docs/seo.md` of its site
   the level below (`/database`, `/database/galaxy`, `/guides/basics`), and the breadcrumbs name every level:
   Home › Database › Galaxy › the record. No Man's Sky's records live at `/no-mans-sky/<lang>/database/<kind>/<id>`.
   A move answers 308 from every old address to the new one in one hop, the language kept.
+- **One menu, one kind of index page** (the owner, 2026-11-30): the header and the index pages come from
+  `@seed-archive/ui/menu`; the package gives the structure and the styles, the game gives only the words, as one menu
+  data that both read. Every menu item and every group has an index page at its menu path, and every heading in the
+  header leads to it. The index is rendered by `SectionIndex` from that menu data: the breadcrumbs, the level's name
+  as the `h1`, a lead of one sentence, then each group as an `h2` linking to its own index, with its sentence and its
+  pages, and each page as one sentence whose linked words name it. No index page is written by hand.
+  The owner, 2026-12-04: an index line is that one sentence and nothing else — no bold question before it, no name
+  repeated beside the link. The page's name stands inside the sentence as its link, and the sentence says what the
+  reader finds there, in the page's own description (160 characters or fewer):
+  "[How to kill each boss] with the hardest-hitting weapon you can make by then, the way round a straight fight, and
+  the power its trophy gives." A page keeps its bold question on the page itself, never on an index.
 - **No Man's Sky's translated database is not indexed** (the owner, 2026-11-24): its database is hundreds of record
   pages with little text, so every page under `/no-mans-sky/<lang>/database/`, its index, lists and records alike, in
   any language but English, answers `noindex`, is left out of the sitemap and out of the English page's `hreflang`.
