@@ -3,6 +3,7 @@
 
 - [Quests](/no-mans-sky/en/quests) in Russian, Spanish and German now show their own title and description, in search results and at the top of the page.
 - In Russian, Spanish and German guides, the word beside a number now agrees with it: «21 планета», «600 раз».
+- [Recipe lists](/no-mans-sky/en/tools/recipes/refiner-recipes) show the result and its ingredients in two columns again.
 
 ## 29 November 2026: version 1.7.2
 
