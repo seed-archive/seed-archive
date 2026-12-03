@@ -36,8 +36,9 @@ the item's card, the same in every game.
   centre to the bar, and one falls from the parent's centre to the bar. With branches of different widths the parent
   follows its bar, not the middle of the block under it.
 - An item that is gathered or made by a converter, not at a station, ends its branch.
-- One button switches the tree between short (the last step) and full (down to what you gather); it is disabled
-  when the full tree is no longer than the short one.
+- One arrow button beside the tree's heading, as No Man's Sky's tree has it, collapses the tree to its last step and
+  expands it to everything down to what you gather; it is disabled when the full tree is no longer than the short
+  one. After each switch the tree stands centred over its bars again.
 
 ## Shared across games
 
