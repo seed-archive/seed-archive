@@ -1,4 +1,9 @@
 
+## 3 December 2026
+
+- [Quests](/no-mans-sky/en/quests) in Russian, Spanish and German now show their own title and description, in search results and at the top of the page.
+- In Russian, Spanish and German guides, the word beside a number now agrees with it: «21 планета», «600 раз».
+
 ## 29 November 2026: version 1.7.2
 
 - The [planet globe](/no-mans-sky/en/tools/planets/planet-globe) now shows a planet as the game draws it: the rim of its air, its clouds, a night side, and the colour filter its ground is seen through. The buttons on the globe turn each one off, and a bar counts the planet in as it loads.
