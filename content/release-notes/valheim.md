@@ -1,6 +1,7 @@
 ## 4 December 2026
 
 - The [map](/valheim/tools/map) has a checkbox each for the Charred Fortresses and the Deep North villages, drawn from above as the game builds them.
+- [Recipes](/valheim/tools/recipes): pick a workbench, forge, cauldron or any other station and see everything it makes, with every ingredient, the station level and each upgrade's cost; each item in the Database links to its recipe.
 
 ## 3 December 2026
 
