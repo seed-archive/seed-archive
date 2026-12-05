@@ -86,7 +86,39 @@ server-rendered. A table no visitor filters needs no endpoint: it renders on the
 (the HTML and the flight data still both carry the rendered table; the props copy is the one that goes). A list a site already queries from its database per filter (No Man's Sky's Database)
 stays as it is.
 
+## The item card
+
+One card in every game, `ItemCard` of `@seed-archive/ui/crafting` (the owner, 2026-12-06, after each game said what
+its card shows). It draws only from data; what is a game's own comes through four places, never a flag for one game.
+
+```tsx
+<ItemCard
+  item={item}            // Item: name and picture at once, from the page's book
+  slice={query.data}     // CardSlice; undefined while loading
+  error={query.isError}  // the slice failed: a message, the name and picture stay
+  onOpen={(id) => …}     // any item in the rows or the tree; the site opens its card
+  onClose={() => …}
+  header={…}             // under the name: a subtitle, a note
+  facts={…}              // the body: description, value, rates, state
+  recipeNote={(r) => …}  // more notes under a recipe row: watts, research, a rate
+  actions={{ makers: …, users: … }}  // under each list: links or buttons to the site's tool
+/>
+```
+
+- **What the card draws itself**, the same in every game: the item's picture and name, "Made by" and "Used in" from
+  the slice, the first `CARD_ROWS` each and "N more" from `slice.more`, users counted by `usedIn` (groups included),
+  the tree (`RecipeTree`), and in each recipe row its by-products after a "+", its stations, level, time
+  (`seconds` or `work`) and what unlocks it, all from the `Book`. A link to the item's own page from `item.href`.
+- **The site owns the data and the opening**: it fetches the slice with `useQuery` from its card endpoint, keeps
+  which card is open, and renders the card. `CraftingProvider` opens nothing: a click on a tree's slot calls its
+  `onOpen`, and the site does the rest the same way.
+- **Nothing else is a prop.** A need that does not fit these four places is raised with the coordinator, who decides
+  for every game.
+- `RecipeFinder` and `RecipeTable` have no user: deprecated, kept until the owner allows their removal (`packages`
+  rule). Each site keeps its own recipe table and form.
+
 ## Shared across games
 
-The tile, the tree, the "one of" ingredient block (if the owner shares it, packages#65) and the book's shape with its
-slices (above). Everything else of crafting is each site's own: its table, its facts, its page.
+The tile, the tree, the item card, the "one of" ingredient block (if the owner shares it, packages#65) and the
+book's shape with its slices (above). Everything else of crafting is each site's own: its table, its form, its
+facts, its page.
