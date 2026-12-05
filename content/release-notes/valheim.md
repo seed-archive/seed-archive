@@ -1,14 +1,11 @@
-## 4 December 2026
+## 5 December 2026: version 1.8
 
+- The [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide holds the forge calculator that was the Nidavellir tool: set your character's creation time and an item, and see its ladder to level 10, how many spare copies to make and how many idols to bring. One item takes 38 idols on average, at least 6 and at most 1013, depending on the character.
+- [Recipes](/valheim/tools/recipes), in two pages, [crafting](/valheim/tools/recipes/crafting) and [cooking](/valheim/tools/recipes/cooking): pick a workbench, forge, cauldron or any other station and see everything it makes, with every ingredient, the station level and each upgrade's cost; click an item for its whole recipe tree, down to what you gather. Each item in the Database links to its recipe.
 - The [map](/valheim/tools/map) has a checkbox each for the Charred Fortresses and the Deep North villages, drawn from above as the game builds them.
-- [Recipes](/valheim/tools/recipes): pick a workbench, forge, cauldron or any other station and see everything it makes, with every ingredient, the station level and each upgrade's cost; click an item for its whole recipe tree, down to what you gather. Each item in the Database links to its recipe.
 - The biome guides, from the [Meadows](/valheim/guides/biomes/meadows) to the [Mistlands](/valheim/guides/biomes/mistlands), name the patches the game turns each biome into, what each brings, and how often the boss's altar stands in one.
-
-## 3 December 2026
-
-- The [Forge of Potential](/valheim/guides/basics/forge-of-potential) guide says how many idols one item takes to level 10: 38 on average, at least 6 and at most 1013, depending on the character.
+- [Ships and carts](/valheim/database/base/ships): how fast each ship sails with the wind astern and rows, how much its hold carries, how much damage it takes before it breaks, and how fast a cart rolls empty, loaded and uphill.
 - Crafting trees in the guides, as on [How much metal a run takes](/valheim/guides/basics/how-much-metal), have their Short / Full switch again: the last step alone, or everything down to what you gather.
-- [Ships and carts](/valheim/database/base/ships): how fast each ship sails with the wind astern and rows, how much its hold carries, and how much damage it takes before it breaks.
 
 ## 1 December 2026: version 1.7.3
 
