@@ -42,6 +42,27 @@ describe("the release notes", () => {
     expect(times).toEqual(newestFirst);
   });
 
+  it("keeps every release from the hard rules on to one entry of at most three lines", async () => {
+    // docs/releases.md, What the release notes say: the owner's hard rules,
+    // first kept by version 1.7.4.
+    const FIRST_RULED = "1.7.4";
+    const MOST_LINES = 3;
+    const releases = await readReleases();
+
+    const ruled = releases.filter(
+      (one) =>
+        one.version &&
+        one.version.localeCompare(FIRST_RULED, "en", { numeric: true }) >= 0,
+    );
+    expect(ruled.map((one) => one.version)).toContain(FIRST_RULED);
+    for (const one of ruled) {
+      expect(one.section, one.id).toEqual("Seed Archive");
+      expect(one.items.length, one.id).toBeLessThanOrEqual(MOST_LINES);
+    }
+    const versions = ruled.map((one) => one.version);
+    expect(new Set(versions).size).toEqual(versions.length);
+  });
+
   it.each([
     [release("No Man's Sky", "1.1"), "Seed Archive 1.1 · No Man's Sky"],
     [release("Seed Archive", "1.0"), "Seed Archive 1.0"],

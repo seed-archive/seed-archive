@@ -41,9 +41,16 @@ Transfer project; then `SENTRY_ORG` and the token on Vercel) is an open question
 3. In the app: `@sentry/nextjs` at the same version as the other apps (`npm install --save-exact`), and the four
    files the portal and the No Man's Sky site use — `instrumentation.ts`, `instrumentation-client.ts`,
    `sentry.server.config.ts`, `sentry.edge.config.ts`, each initialising only when `NEXT_PUBLIC_VERCEL_ENV === "production"` and `NEXT_PUBLIC_SENTRY_DSN` is set —
-   and `withSentryConfig(nextConfig, { org, project, authToken, widenClientFileUpload: true, tunnelRoute:
-   "/monitoring", webpack: { automaticVercelMonitors: false } })` in `next.config.ts`. A game with forms or sign-in
-   adds `replayIntegration` and `feedbackIntegration` (the Report a Bug button) on the client, as No Man's Sky does.
+   and `withSentryConfig(nextConfig, { org, project, authToken, widenClientFileUpload: true, webpack: {
+   automaticVercelMonitors: false } })` in `next.config.ts`. A game with forms or sign-in adds `replayIntegration`
+   and `feedbackIntegration` (the Report a Bug button) on the client, as No Man's Sky does.
+   The tunnel, which keeps ad-blockers from dropping the browser's events, is the app's own route:
+   `app/monitoring/route.ts` holds `export { POST } from "@sentry/nextjs/tunnel"`, and the client `init` sends to it
+   with `tunnel: \`${BASE_PATH}/monitoring\`` (the portal: `"/monitoring"`). The route forwards only envelopes for the
+   server's own DSN, so the server and the browser share `NEXT_PUBLIC_SENTRY_DSN`; without a DSN it answers 500. A game
+   whose proxy rewrites paths leaves `monitoring` out of its matcher. Not `withSentryConfig`'s `tunnelRoute`
+   (deprecated), and not `tunnel: true` with `serveTunnelIntegration`: on Vercel that managed tunnel is reachable only
+   through the route `tunnelRoute` writes at build time.
 4. On the app's Vercel project, for **production only** (never preview or development, never a local file):
    - `NEXT_PUBLIC_SENTRY_DSN` — `vercel env add NEXT_PUBLIC_SENTRY_DSN --environment production --type config --value
      "<dsn>" --yes` (the CLI refuses a `NEXT_PUBLIC_` value that looks like a credential unless `--type config`);
@@ -51,7 +58,8 @@ Transfer project; then `SENTRY_ORG` and the token on Vercel) is an open question
    - `SENTRY_AUTH_TOKEN` — an organization token for source maps; **the owner adds it** (a secret never passes through
      a session). Without it the build only skips the upload.
 5. Check: send one event through the app's tunnel and find it in the project — e.g. an envelope `POST`ed to
-   `https://seedarchive.gg/<slug>/monitoring?o=<org id>&p=<project id>&r=de` → `200`; then resolve that test issue.
+   `https://seedarchive.gg/<slug>/monitoring` (its first line holds the app's DSN) → `200`; then resolve that test
+   issue.
 6. Renaming a project later: change its slug in Sentry **and** `SENTRY_PROJECT` on Vercel, then redeploy; the build
    log must say "Successfully uploaded source maps to Sentry".
 
