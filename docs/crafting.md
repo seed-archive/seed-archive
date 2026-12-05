@@ -82,8 +82,8 @@ what its recipe tool needs). The page never carries the whole book.
 The same pattern for any table of hundreds of KB a visitor filters (the kit's `site-code` rule): one server function
 builds the full rows; one static file a page and language, `GET /<slug>/api/<table>/<lang>`, fetched on the first
 use of a filter; every filter, the text search included, runs in the browser; the first view is the default rows,
-server-rendered. A table no visitor filters needs no endpoint: it renders on the server and sends its rows once,
-never again as client props. A list a site already queries from its database per filter (No Man's Sky's Database)
+server-rendered. A table no visitor filters needs no endpoint: it renders on the server, its rows never in client props
+(the HTML and the flight data still both carry the rendered table; the props copy is the one that goes). A list a site already queries from its database per filter (No Man's Sky's Database)
 stays as it is.
 
 ## Shared across games
