@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
+import { QueryProvider } from "@/components/QueryProvider";
 import { alternates, type LangProps, pageLang, PUBLISHED } from "@/lib/locales";
 
 import "../globals.css";
@@ -46,7 +47,7 @@ export default async function RootLayout(
             Seed Archive
           </a>
         </header>
-        {children}
+        <QueryProvider>{children}</QueryProvider>
         {/* The one count for the whole domain lives in the portal's own
             project: every game's app sends its views here too
             (docs/analytics.md). Production only: its script exists only on
