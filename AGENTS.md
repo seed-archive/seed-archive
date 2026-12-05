@@ -25,6 +25,7 @@ is `.claude/rules/`, written by the archive's shared kit. Base branch: `dev` (`d
 
 ```bash
 npm ci
+cp .env.sample .env.local   # once; fill the local Supabase key and the Google client id
 npm run dev        # the portal on localhost:5001
 npm run typecheck
 npm test
