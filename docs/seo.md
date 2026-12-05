@@ -31,17 +31,20 @@ with a link to this one. The No Man's Sky section's is `docs/seo.md` of its site
   database takes the game's word, as Oxygen Not Included's Russian «База данных»). More pages go into their dropdowns; on a phone the whole menu is in the drawer; About
   is in the footer, not the header, and linked once from the lead of the game's home page.
 - **A page's address follows the menu, level by level** (the owner, 2026-11-24, replacing the catalog's lists at
-  `/<slug>/<kind>` of D15): `/<slug>/<lang>/<menu item>/<group>/<page>`, where `<group>` is there when the menu
-  groups its pages (as the guides' groups) and absent when it does not. Every level is a page of its own, an index of
-  the level below (`/database`, `/database/galaxy`, `/guides/basics`), and the breadcrumbs name every level:
-  Home › Database › Galaxy › the record. No Man's Sky's records live at `/no-mans-sky/<lang>/database/<kind>/<id>`.
-  A move answers 308 from every old address to the new one in one hop, the language kept.
+  `/<slug>/<kind>` of D15): `/<slug>/<lang>/<menu item>/<page>`. Every menu item is a page of its own, an index of
+  its pages (`/guides`, `/database`), and the breadcrumbs name it: Home › Guides › the page.
+- **A group is a divider only** (the owner, 2026-12-06, seed-archive/seed-archive#105): a group of the menu (the
+  guides' Basics, Biomes) only separates its pages in the header's menu and on the menu item's index. It has no
+  index page, no breadcrumb and no segment in the address: `/valheim/en/guides/forge-of-potential`, never
+  `/guides/basics/forge-of-potential`. So a page's slug is unique within its menu item. The old addresses answer 308
+  in one hop, the language kept: an old group's index to its menu item's index (`/guides/basics` → `/guides`), an
+  old page to its page (`/guides/basics/<page>` → `/guides/<page>`).
 - **One menu, one kind of index page** (the owner, 2026-11-30): the header and the index pages come from
   `@seed-archive/ui/menu`; the package gives the structure and the styles, the game gives only the words, as one menu
-  data that both read. Every menu item and every group has an index page at its menu path, and every heading in the
-  header leads to it. The index is rendered by `SectionIndex` from that menu data: the breadcrumbs, the level's name
-  as the `h1`, a lead of one sentence, then each group as an `h2` linking to its own index, with its sentence and its
-  pages. No index page is written by hand.
+  data that both read. Every menu item has an index page at its menu path, and every heading in the header leads to
+  it. The index is rendered by `SectionIndex` from that menu data: the breadcrumbs, the level's name as the `h1`, a
+  lead of one sentence, then each group as an `h2` divider, with its sentence and its pages. No index page is written
+  by hand.
 - **An index line** (the owner, 2026-12-04, accepted on a sample of Valheim's guides): each page is its name as a
   bold link on a line of its own, and under it, in plain text, what the reader finds there — the page's own
   description, 160 characters or fewer, starting with a capital. No bold question on an index (the page keeps it on
