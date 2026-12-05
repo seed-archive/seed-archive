@@ -10,7 +10,8 @@ const dsn =
 // The portal has no forms and no sign-in yet: errors only, no replays and no
 // feedback button (a game's app adds those).
 if (dsn) {
-  init({ dsn, tracesSampleRate: 1, debug: false });
+  // app/monitoring/route.ts.
+  init({ dsn, tunnel: "/monitoring", tracesSampleRate: 1, debug: false });
 }
 
 export const onRouterTransitionStart = captureRouterTransitionStart;
