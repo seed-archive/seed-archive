@@ -42,8 +42,9 @@ with a link to this one. The No Man's Sky section's is `docs/seo.md` of its site
 - **Groups: all or none, at least two** (the owner, 2026-12-06, seed-archive/seed-archive#109): a menu item of more
   than three pages puts every page in a group, and has at least two groups, so a reader sees what divides them.
   Never a lone group beside plain pages, never a group of one page. A menu item of three pages or fewer stays a
-  plain list. A group's heading is an inactive label, unlike a page's link in size, colour and case, so nobody
-  clicks it.
+  plain list. The Database is the exception: its pages are kinds of record, not topics, and stay one list, never
+  split into groups (the owner, 2026-12-06); a game whose Database already has groups keeps them. A group's heading
+  is an inactive label, unlike a page's link in size, colour and case, so nobody clicks it.
 - **One menu, one kind of index page** (the owner, 2026-11-30): the header and the index pages come from
   `@seed-archive/ui/menu`; the package gives the structure and the styles, the game gives only the words, as one menu
   data that both read. Every menu item has an index page at its menu path, and every heading in the header leads to
