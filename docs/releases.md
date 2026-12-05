@@ -52,13 +52,15 @@ The hard rules (the owner, 2026-12-06), no exceptions:
 1. **One release, one entry**, however many games it carries: one heading, one version, in
    `content/release-notes/seed-archive.md`. Never an entry a game, never one version in two files. The games' own
    files keep only their past releases.
-2. **At most three lines** an entry: the three things a visitor notices most; the rest stays out.
+2. **Only what was really added or fixed**: each line names one thing this release added or fixed for a visitor;
+   nothing rebuilt inside, nothing announced before, nothing that merely moved.
 3. **Minor for something added, patch for something fixed** (Version, below). When in doubt, patch.
 4. **No translation lines**: nothing about languages, translations, plurals or wording in another language.
 5. **No search lines**: nothing about titles, descriptions, search results, sitemaps, redirects or any other SEO.
+   Pages retitled to meet what players search for are our own kitchen; a visitor never hears of it.
 6. **Only what a visitor sees on the page** and uses (the rest of this section).
 
-`test/release-notes.test.ts` holds rules 1 and 2 for every release from version 1.7.4 on.
+`test/release-notes.test.ts` holds rule 1 for every release from version 1.7.4 on.
 
 The owner, 2026-11-17: a player does not care how the site is built; he cares about the guides and the tools.
 - **A line goes in** when what a player uses changed: a new or rewritten guide, a new tool or a tool that answers
