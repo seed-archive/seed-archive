@@ -1,4 +1,12 @@
 
+## 5 December 2026: version 1.8
+
+- [Quests](/no-mans-sky/en/quests) in Russian, Spanish and German now show their own title and description, in search results and at the top of the page.
+- In Russian, Spanish and German guides, the word beside a number now agrees with it: «21 планета», «600 раз».
+- [Crafting and refiner recipes](/no-mans-sky/en/tools/recipes/crafting-recipes) are one page: pick your hands, a Portable, Medium or Large Refiner or any other station, and see one table, the item beside its ingredients, filtered by what you hold and what you want. A refiner's or the Nutrient Processor's recipe shows how long one batch takes, and an item's card shows its assembly steps short or in full; the dish trees of the guides have that switch back too.
+- A multitool or ship in the [Database](/no-mans-sky/en/database) now opens [How lucky am I](/no-mans-sky/en/tools/finds/how-lucky-am-i) with itself filled in.
+- [Expeditions](/no-mans-sky/en/quests/expeditions) shows the picture of every starship and multitool the Twitch drops gave.
+
 ## 29 November 2026: version 1.7.2
 
 - The [planet globe](/no-mans-sky/en/tools/planets/planet-globe) now shows a planet as the game draws it: the rim of its air, its clouds, a night side, and the colour filter its ground is seen through. The buttons on the globe turn each one off, and a bar counts the planet in as it loads.

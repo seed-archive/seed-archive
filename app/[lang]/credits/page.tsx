@@ -8,7 +8,7 @@ export async function generateMetadata(props: LangProps): Promise<Metadata> {
     title: "Credits — Seed Archive",
     alternates: alternates(await pageLang(props), "/credits"),
     description:
-      "The players whose runs and streams taught Seed Archive what its guides say.",
+      "The players whose runs, streams and translations taught Seed Archive what its guides say.",
   };
 }
 
@@ -58,6 +58,34 @@ export default async function CreditsPage(props: LangProps) {
             Disnof
           </a>
           , for Valheim and RimWorld.
+        </p>
+
+        <h2>Translations</h2>
+        <p>
+          Oxygen Not Included names things in German and Spanish the way the
+          players&apos; own translations do:
+        </p>
+        <p>
+          Xandras, for{" "}
+          <a
+            href="https://steamcommunity.com/sharedfiles/filedetails/?id=929139073"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+          >
+            German Translation [inkl. DLCs]
+          </a>
+          .
+        </p>
+        <p>
+          Zerstrick, for{" "}
+          <a
+            href="https://steamcommunity.com/sharedfiles/filedetails/?id=1902735059"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+          >
+            Traducción al Español 100% (2026) + TODOS LOS DLC
+          </a>
+          .
         </p>
       </article>
       <Footer lang={lang} />
