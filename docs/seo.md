@@ -39,12 +39,13 @@ with a link to this one. The No Man's Sky section's is `docs/seo.md` of its site
   `/guides/basics/forge-of-potential`. So a page's slug is unique within its menu item. The old addresses answer 308
   in one hop, the language kept: an old group's index to its menu item's index (`/guides/basics` → `/guides`), an
   old page to its page (`/guides/basics/<page>` → `/guides/<page>`).
-- **Groups: all or none, at least two** (the owner, 2026-12-06, seed-archive/seed-archive#109): a menu item of more
-  than three pages puts every page in a group, and has at least two groups, so a reader sees what divides them.
-  Never a lone group beside plain pages, never a group of one page. A menu item of three pages or fewer stays a
-  plain list. The Database is the exception: its pages are kinds of record, not topics, and stay one list, never
-  split into groups (the owner, 2026-12-06); a game whose Database already has groups keeps them. A group's heading
-  is an inactive label, unlike a page's link in size, colour and case, so nobody clicks it.
+- **Groups by meaning, all or none** (the owner, 2026-12-06, seed-archive/seed-archive#109): a menu item is split
+  into groups only when its pages fall into kinds a player tells apart (story and side quests, ship finders and
+  recipes), never to break up a long list by count. When it is split, every page is in a group and there are at
+  least two groups: never a lone group beside plain pages, never a group of one page. Otherwise it stays one plain
+  list. The Database is not split: its pages are kinds of record, one list; a game whose Database already has
+  groups keeps them. A group's heading is an inactive label, unlike a page's link in size, colour and case, so
+  nobody clicks it.
 - **One menu, one kind of index page** (the owner, 2026-11-30): the header and the index pages come from
   `@seed-archive/ui/menu`; the package gives the structure and the styles, the game gives only the words, as one menu
   data that both read. Every menu item has an index page at its menu path, and every heading in the header leads to
