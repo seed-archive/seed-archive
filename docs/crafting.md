@@ -61,12 +61,14 @@ what its recipe tool needs). The page never carries the whole book.
   ingredient slots, a switch, a text search) filters the slice in the browser. Free text never goes to the server.
 - **Two endpoints, both static files.** Route handlers with `dynamic = "force-static"` and `generateStaticParams`
   over every value, served by the CDN; the data changes only with a deploy:
-  - `GET /<slug>/api/recipes/<page>/<station>/<lang>` (a game with two variants adds its segment before
-    `<station>`, Oxygen Not Included's base game and Spaced Out!): the station's slice;
+  - `GET /<slug>/api/recipes/<page>/<station>/<lang>`: the station's slice;
   - `GET /<slug>/api/recipes/item/<id>/<lang>`: the item card's slice: the item's makers down to what is gathered
     (its whole tree), its first `CARD_ROWS` makers and users, and `more: { makers, users }` with the counts left.
     `CARD_ROWS` is 12 in every game (our own choice: a card is a summary, the tool holds the full list).
-  The address is the path, never a query: a static file cannot read a query.
+  A game with two variants of its book adds the variant's segment before `<station>` and before `<id>` (Oxygen Not
+  Included's base game and Spaced Out!). The address is the path, never a query: a static file cannot read a query.
+  Each handler keeps `dynamicParams = true`: a known address is still a prerendered file, and an unknown item,
+  station or language reaches the handler's own 404 (with `false`, Next answers it with a 308 to `/en/api/…`).
 - **The first view is server-rendered** from the same function the handler calls: the page's default station, as a
   slice in the client component's props, so a crawler and a visitor without JavaScript see real recipes.
 - **The browser asks with TanStack Query**, as the `react` rule asks: one shared `QueryClient`, the key
