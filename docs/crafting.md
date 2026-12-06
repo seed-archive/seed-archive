@@ -43,11 +43,12 @@ the item's card, the same in every game.
 ## The data: one book on the server, slices by endpoint
 
 Every game serves its recipes the same way (the owner, 2026-12-06, seed-archive#114, after each game's session said
-what its recipe tool needs). The page never carries the whole book.
+what its recipe tool needs). The page never carries the whole book. How every endpoint of a site is built (static
+files, the address, 404, TanStack Query, tests) is the kit's `site-code` rule → Every endpoint of a site; this
+section adds only what is crafting's own.
 
-- **One book, on the server only.** A site has one server module (`import "server-only"`) that builds the full
-  `Book` of `@seed-archive/ui/crafting` for a language from the generator's data: names, notes and descriptions
-  already in that language, formatted on the server. No client module imports the recipe data.
+- **One book, on the server only.** The site's server module builds the full `Book` of `@seed-archive/ui/crafting`
+  for a language from the generator's data: names, notes and descriptions already in that language.
 - **The book's shape is the package's.** `recipes` and `items` as `Book` has them, plus:
   - `sheets`: the sprite sheets its icons name, `{ src, columns }` by sheet name;
   - `upgrades` on a recipe: the steps past the first craft, `{ quality, level, in }` each (Valheim);
@@ -59,34 +60,19 @@ what its recipe tool needs). The page never carries the whole book.
 - **The server cuts only by station.** A slice is a `Book` holding one station's recipes in the order the page shows
   them, and only the items and sheets those recipes name. Everything else a visitor picks (the item wanted,
   ingredient slots, a switch, a text search) filters the slice in the browser. Free text never goes to the server.
-- **Two endpoints, both static files.** Route handlers with `dynamic = "force-static"` and `generateStaticParams`
-  over every value, served by the CDN; the data changes only with a deploy:
-  - `GET /<slug>/api/recipes/<page>/<station>/<lang>`: the station's slice;
-  - `GET /<slug>/api/recipes/item/<id>/<lang>`: the item card's slice: the item's makers down to what is gathered
-    (its whole tree), its first `CARD_ROWS` makers and users, and `more: { makers, users }` with the counts left.
+- **Two endpoints:**
+  - `/<slug>/api/recipes/<page>/<station>/<lang>`: the station's slice;
+  - `/<slug>/api/recipes/item/<id>/<lang>`: the item card's slice: the item's makers down to what is gathered (its
+    whole tree), its first `CARD_ROWS` makers and users, and `more: { makers, users }` with the counts left.
     `CARD_ROWS` is 12 in every game (our own choice: a card is a summary, the tool holds the full list).
   A game with two variants of its book adds the variant's segment before `<station>` and before `<id>` (Oxygen Not
-  Included's base game and Spaced Out!). The address is the path, never a query: a static file cannot read a query.
-  Each handler keeps `dynamicParams = true`: a known address is still a prerendered file, and an unknown item,
-  station or language reaches the handler's own 404 (with `false`, Next answers it with a 308 to `/en/api/…`).
-- **The first view is server-rendered** from the same function the handler calls: the page's default station, as a
-  slice in the client component's props, so a crawler and a visitor without JavaScript see real recipes.
-- **The browser asks with TanStack Query**, as the `react` rule asks: one shared `QueryClient`, the key
-  `["recipes", page, variant, station, lang]` or `["recipes", "item", id, lang]`, `staleTime: Infinity`.
+  Included's base game and Spaced Out!).
+- **The first view** is the page's default station, as a slice in the client component's props, so a crawler and a
+  visitor without JavaScript see real recipes.
 - **The address keeps the visitor's picks** (`?station=`, `?want=`, `?result=`), read in the browser, so the page
   stays static; a deep link shows the default station first, then its own.
-- **Tests**: a handler's response for a sample station and language, its rows exactly from the data; the first view
-  holds the default station only; no client module imports the recipe data; `generateStaticParams` covers every
-  station and item. The change names the page's HTML and First Load JS before and after from `next build`.
-
-### Other heavy tables
-
-The same pattern for any table of hundreds of KB a visitor filters (the kit's `site-code` rule): one server function
-builds the full rows; one static file a page and language, `GET /<slug>/api/<table>/<lang>`, fetched on the first
-use of a filter; every filter, the text search included, runs in the browser; the first view is the default rows,
-server-rendered. A table no visitor filters needs no endpoint: it renders on the server, its rows never in client props
-(the HTML and the flight data still both carry the rendered table; the props copy is the one that goes). A list a site already queries from its database per filter (No Man's Sky's Database)
-stays as it is.
+- **Tests**, beyond the endpoint rule's: the first view holds the default station only; `generateStaticParams`
+  covers every station and item.
 
 ## The item card
 
